@@ -48,7 +48,7 @@ extern "C" {
 #define NX_APP_MEM_POOL_SIZE 12288
 
 /* USER CODE BEGIN EC */
-#define DCC_APP_MEM_POOL_SIZE 1024
+#define DMC_APP_MEM_POOL_SIZE 1024
 /* USER CODE END EC */
 
 /* Exported macro ------------------------------------------------------------*/

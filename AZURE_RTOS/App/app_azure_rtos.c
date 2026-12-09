@@ -64,8 +64,8 @@ static TX_BYTE_POOL nx_app_byte_pool;
 #endif
 
 /* USER CODE BEGIN PV */
-__ALIGN_BEGIN UCHAR dcc_byte_pool_buffer[DCC_APP_MEM_POOL_SIZE] __ALIGN_END;
-static TX_BYTE_POOL dcc_app_byte_pool;
+__ALIGN_BEGIN UCHAR dmc_byte_pool_buffer[DMC_APP_MEM_POOL_SIZE] __ALIGN_END;
+static TX_BYTE_POOL dmc_app_byte_pool;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -84,7 +84,7 @@ VOID tx_application_define(VOID *first_unused_memory) {
   VOID *user_memory_ptr;
 
   if (tx_byte_pool_create(
-          &dcc_app_byte_pool, "DCC App memory pool", dcc_byte_pool_buffer, DCC_APP_MEM_POOL_SIZE
+          &dmc_app_byte_pool, "DCC App memory pool", dmc_byte_pool_buffer, DMC_APP_MEM_POOL_SIZE
       ) != TX_SUCCESS) {
   } else {
     // please dcc program
