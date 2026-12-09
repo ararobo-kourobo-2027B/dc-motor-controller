@@ -9,6 +9,6 @@
  *
  */
 
-#include "dc-motor-controller-config.hpp"
+#include "dc-motor-controller.hpp"
 #include <cstdint>
 #include <cstdio>
