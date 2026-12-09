@@ -80,12 +80,20 @@ static TX_BYTE_POOL dcc_app_byte_pool;
  */
 VOID tx_application_define(VOID *first_unused_memory) {
   /* USER CODE BEGIN  tx_application_define_1*/
+  UINT user_status = TX_SUCCESS;
+  VOID *user_memory_ptr;
 
   /* USER CODE END  tx_application_define_1 */
 #if (USE_STATIC_ALLOCATION == 1)
   UINT status = TX_SUCCESS;
   VOID *memory_ptr;
 
+  if (tx_byte_pool_create(
+          &dcc_app_byte_pool, "DCC App memory pool", dcc_byte_pool_buffer, DCC_APP_MEM_POOL_SIZE
+      ) != TX_SUCCESS) {
+  } else {
+    // please dcc program
+  }
   if (tx_byte_pool_create(
           &tx_app_byte_pool, "Tx App memory pool", tx_byte_pool_buffer, TX_APP_MEM_POOL_SIZE
       ) != TX_SUCCESS) {
