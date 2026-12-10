@@ -50,6 +50,7 @@ UINT dc_motor_controller_init(VOID *memory_ptr) {
 
   return APP_SUCCESS;
 } // create 完了
+// test commmit
 
 void dc_motor_controller(ULONG thread_input) {
   while (1) {
