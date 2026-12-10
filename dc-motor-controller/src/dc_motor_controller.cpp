@@ -1,7 +1,7 @@
 /**
  * @file dc-motor-controller.cpp
  * @author Ayu Kanai (kni.krab.0830@gmail.com)
- * @brief main thread
+ * @brief main thread (motor drive)
  * @version 0.1
  * @date 2026-12-09
  *
@@ -9,7 +9,7 @@
  *
  */
 
-#include "dc-motor-controller.hpp"
+#include "dc_motor_controller.hpp"
 #include <cstdio>
 #include <main.h>
 
