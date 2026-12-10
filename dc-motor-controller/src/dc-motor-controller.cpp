@@ -53,5 +53,6 @@ UINT dc_motor_controller_init(VOID *memory_ptr) {
 
 void dc_motor_controller(ULONG thread_input) {
   while (1) {
+    tx_thread_sleep(1);
   };
 }
