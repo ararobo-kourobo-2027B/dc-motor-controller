@@ -25,7 +25,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "dc-motor-controller.hpp"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -87,7 +87,12 @@ VOID tx_application_define(VOID *first_unused_memory) {
           &dmc_app_byte_pool, "DCC App memory pool", dmc_byte_pool_buffer, DMC_APP_MEM_POOL_SIZE
       ) != TX_SUCCESS) {
   } else {
-    // please dcc program
+    user_memory_ptr = (VOID *)&dmc_app_byte_pool;
+    user_status     = dc_motor_controller_init(user_memory_ptr);
+    if (user_status != APP_SUCCESS) {
+      while (1) {
+      }
+    }
   }
 
   /* USER CODE END  tx_application_define_1 */
