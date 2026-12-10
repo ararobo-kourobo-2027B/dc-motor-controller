@@ -10,8 +10,8 @@
  */
 
 #include "dc-motor-controller.hpp"
-#include <cstdint>
 #include <cstdio>
+#include <main.h>
 
 TX_THREAD dc_motor_controller_thread;
 void dc_motor_controller(ULONG thread_input);
@@ -49,10 +49,11 @@ UINT dc_motor_controller_init(VOID *memory_ptr) {
   }
 
   return APP_SUCCESS;
-}
+} // create 完了
 
 void dc_motor_controller(ULONG thread_input) {
   while (1) {
-    tx_thread_sleep(1);
+    tx_thread_sleep(100);
+    HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
   };
 }

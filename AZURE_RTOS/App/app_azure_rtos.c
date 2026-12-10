@@ -86,9 +86,13 @@ VOID tx_application_define(VOID *first_unused_memory) {
   if (tx_byte_pool_create(
           &dmc_app_byte_pool, "DCC App memory pool", dmc_byte_pool_buffer, DMC_APP_MEM_POOL_SIZE
       ) != TX_SUCCESS) {
+    while (1) {
+    }
   } else {
+    // ここにthreadをどんどん追加していく。
+    // errorが出たら全部while文で中止信号
     user_memory_ptr = (VOID *)&dmc_app_byte_pool;
-    user_status     = dc_motor_controller_init(user_memory_ptr);
+    user_status     = dc_motor_controller_init(user_memory_ptr); // ここでthread作成
     if (user_status != APP_SUCCESS) {
       while (1) {
       }
