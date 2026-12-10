@@ -14,3 +14,4 @@ target_include_directories(dc-motor-controller PUBLIC
 target_link_libraries(dc-motor-controller PRIVATE stm32cubemx)
 target_link_libraries(dc-motor-controller PRIVATE ThreadX)
 target_link_libraries(dc-motor-controller PRIVATE NetXDuo)
+target_link_libraries(dc-motor-controller INTERFACE peripheral)
