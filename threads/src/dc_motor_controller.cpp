@@ -9,6 +9,8 @@
  *
  */
 
+// this file control encoder,pwm...
+
 #include "dc_motor_controller.hpp"
 #include <cstdio>
 #include <main.h>
