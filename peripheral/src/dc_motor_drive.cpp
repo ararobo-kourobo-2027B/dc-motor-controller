@@ -17,7 +17,7 @@
 namespace {
 
 /// エンコーダ1回転あたりのカウント数 (元の app.cpp と同じ値)
-constexpr uint16_t ENCODER_MAX_COUNT = 4096U;
+constexpr uint16_t ENCODER_MAX_COUNT = 4000U;
 
 /// PWMタイマー(htim2)のオートリロード値 (元の app.cpp と同じ値)
 constexpr uint16_t PWM_MAX_DUTY = 3199U;

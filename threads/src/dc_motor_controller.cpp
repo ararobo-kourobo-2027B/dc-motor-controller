@@ -12,13 +12,14 @@
 // this file control encoder,pwm...
 
 #include "dc_motor_controller.hpp"
+#include "dc_motor_drive.hpp"
 #include <cstdio>
 #include <main.h>
 
 TX_THREAD dc_motor_controller_thread;
 void dc_motor_controller(ULONG thread_input);
 
-#define DMC_APP_STACK_SIZE                  256
+#define DMC_APP_STACK_SIZE                  1024
 #define DMC_APP_THREAD_PRIO                 9
 #define DMC_APP_THREAD_PREEMPTION_THRESHOLD DMC_APP_THREAD_PRIO
 #define DMC_APP_THREAD_TIME_SLICE           TX_NO_TIME_SLICE
@@ -55,8 +56,29 @@ UINT dc_motor_controller_init(VOID *memory_ptr) {
 // test commmit
 
 void dc_motor_controller(ULONG thread_input) {
+  dc_motor_drive_setup();
+  auto &motor = dc_motor_drive_motor();
+
+  gn10_motor::MotorParams p;
+  p.max_duty_ratio = 0.2f; // 上限 20%
+  motor.set_params(p);
+
+  uint32_t tick = 0;
   while (1) {
-    tx_thread_sleep(100);
-    HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
-  };
+    float target = 0.0f;
+    switch ((tick / 200) % 4) { // 1ティック=10ms(100Hz) → 200回=約2秒
+    case 0:
+      target = 0.1f;
+      break; // 正転 10%
+    case 2:
+      target = -0.1f;
+      break; // 逆転 10%
+    default:
+      break; // 停止
+    }
+    motor.set_target(target); // 毎回送る(100ms 途切れると自動停止する)
+    ++tick;
+    HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
+    tx_thread_sleep(1);
+  }
 }
