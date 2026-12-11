@@ -19,7 +19,7 @@
 TX_THREAD dc_motor_controller_thread;
 void dc_motor_controller(ULONG thread_input);
 
-#define DMC_APP_STACK_SIZE                  1024
+#define DMC_APP_STACK_SIZE                  512
 #define DMC_APP_THREAD_PRIO                 9
 #define DMC_APP_THREAD_PREEMPTION_THRESHOLD DMC_APP_THREAD_PRIO
 #define DMC_APP_THREAD_TIME_SLICE           TX_NO_TIME_SLICE

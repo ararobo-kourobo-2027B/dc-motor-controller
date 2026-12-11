@@ -73,6 +73,14 @@ void Error_Handler(void);
 #define LED4_GPIO_Port GPIOB
 #define LIM1_Pin GPIO_PIN_10
 #define LIM1_GPIO_Port GPIOA
+#define DIP1_Pin GPIO_PIN_15
+#define DIP1_GPIO_Port GPIOA
+#define DIP2_Pin GPIO_PIN_3
+#define DIP2_GPIO_Port GPIOB
+#define DIP3_Pin GPIO_PIN_4
+#define DIP3_GPIO_Port GPIOB
+#define DIP4_Pin GPIO_PIN_5
+#define DIP4_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
